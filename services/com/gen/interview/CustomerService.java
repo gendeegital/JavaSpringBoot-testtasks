@@ -1,4 +1,4 @@
-package com.gen.finance.marketplace.providers.engine.interview;
+package com.gen.interview;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -90,18 +90,18 @@ public class CustomerService {
     public List<Customer> findByLastName(String lastName) {
         List<Customer> results = new ArrayList<>();
         String sql = "SELECT id, first_name, last_name, email FROM customers "
-                + "WHERE last_name = '" + lastName + "'";
+            + "WHERE last_name = '" + lastName + "'";
         try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 results.add(new Customer(
-                        rs.getLong("id"),
-                        rs.getString("first_name"),
-                        rs.getString("last_name"),
-                        rs.getString("email"),
-                        null,
-                        null));
+                    rs.getLong("id"),
+                    rs.getString("first_name"),
+                    rs.getString("last_name"),
+                    rs.getString("email"),
+                    null,
+                    null));
             }
         } catch (SQLException e) {
             LOGGER.error("Failed to query customers by last name", e);
@@ -144,12 +144,18 @@ public class CustomerService {
         return found;
     }
 
+    // ---- helpers kept as stubs so the file stays self-contained ----------------------
+
     private void auditStore(String message) {
+        // stand-in for a real audit-store call
     }
 
     private List<Order> lookupOrders(Long customerId) {
+        // stand-in for a real repository lookup
         return Collections.emptyList();
     }
+
+    // ---- supporting types (would normally live in their own files) ------------------
 
     public static class Customer {
         private final Long id;
